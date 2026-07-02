@@ -95,6 +95,10 @@ sam-local/           local demo backend for the SAM Local provider
 test/                model validation and integration tests
 ```
 
+## Citation
+
+If you use this software or the Aether framework in academic or published work, please cite the accompanying thesis. Citation metadata is in [CITATION.cff](CITATION.cff).
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, modify and share it for any noncommercial purpose, such as measuring the emissions of your own systems, research and study. Selling it, offering it as a paid product or service, or otherwise using it for commercial advantage is not permitted. See the license for the full terms.

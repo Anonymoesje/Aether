@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: Aether Workbench
+message: >-
+  If you use this software or the Aether carbon attribution
+  framework, please cite the accompanying master's thesis.
+type: software
+authors:
+  - name: Aether Workbench contributors
+repository-code: https://github.com/Anonymoesje/Aether
+license: PolyForm-Noncommercial-1.0.0
+references:
+  - type: thesis
+    title: "TITLE OF THE THESIS"
+    authors:
+      - name: "AUTHOR NAME"
+    year: 2026
+    institution:
+      name: "INSTITUTION NAME"
+    notes: >-
+      Fill in the thesis title, author and institution before
+      the public release.
