@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SCAW PoC backend local SAM testing
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+  AgentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: agent
+      Handler: index.handler
+      CodeUri: agent/
+
+  OrchestratorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: orchestrator
+      Handler: index.handler
+      CodeUri: orchestrator/
+      Environment:
+        Variables:
+          AGENT_FUNCTION_NAME: agent
+          LOCAL_LAMBDA_ENDPOINT: http://host.docker.internal:3001
+      Events:
+        ApiPost:
+          Type: Api
+          Properties:
+            Path: /dev
+            Method: post
+        ApiOptions:
+          Type: Api
+          Properties:
+            Path: /dev
+            Method: options

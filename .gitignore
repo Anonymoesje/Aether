@@ -1,0 +1,127 @@
+# Secrets & local config
+# src/config/config.js ships with safe defaults and stays tracked.
+# Use config.local.js for personal overrides.
+
+# Frontend config
+src/config/config.local.js
+
+# Dotenv files, anywhere in the tree. Keep only the `*.example` templates.
+.env
+.env.*
+!.env.example
+!.env.*.example
+!**/.env.example
+!**/.env.*.example
+
+# AWS credentials, tokens, SSO caches
+.aws/
+.aws-credentials
+aws-credentials*
+aws_credentials*
+*.credentials
+aws-exports.js
+aws-exports.ts
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.token
+*.tokens
+*.secret
+*.secrets
+credentials
+credentials.json
+secrets.json
+secrets.yml
+secrets.yaml
+
+# Certificates
+*.crt
+*.cer
+*.der
+
+# Editor / IDE backup copies
+*~
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+.#*
+#*#
+
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+.yarn-integrity
+jspm_packages/
+
+# Build / coverage / caches
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+.cache/
+.parcel-cache/
+.vite/
+.tsbuildinfo
+*.tsbuildinfo
+
+# Terraform
+Terraform/.terraform/
+Terraform/.terraform.lock.hcl
+Terraform/terraform.tfstate
+Terraform/terraform.tfstate.*
+Terraform/*.tfplan
+Terraform/*.tfvars
+!Terraform/*.tfvars.example
+Terraform/*.zip
+Terraform/crash.log
+Terraform/override.tf
+Terraform/override.tf.json
+
+# AWS SAM
+sam-local/.aws-sam/
+.aws-sam/
+samconfig.toml
+
+# IDE / editor
+.idea/
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.shared.json
+.windsurf/
+*.sublime-workspace
+*.sublime-project
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+
+# Logs & runtime dumps
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Local export / artefacts from this app
+/exports/
+*.ccft.csv
+local-ccft*.csv

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#13322b">
+    <title data-brand="docTitle">Aether Workbench</title>
+    <link rel="icon" type="image/svg+xml" href="styles/favicon.svg">
+    <link rel="apple-touch-icon" href="styles/favicon.svg">
+    <link rel="stylesheet" href="styles/main.css?v=25">
+</head>
+<body>
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div class="brand">
+                <h1 data-brand="appName">Aether Workbench</h1>
+                <div class="subtitle" data-brand="subtitle">MULTI-MODEL CARBON ATTRIBUTION FOR CLOUD-HOSTED WORKFLOWS</div>
+                <div class="region-tag" id="regionLabel"></div>
+            </div>
+
+            <div class="controls">
+                <div class="action-row">
+                    <button id="triggerBtn" class="btn-primary">
+                        <span class="spinner"></span>
+                        <span id="btnText" data-brand="runButton">RUN WORKFLOW</span>
+                    </button>
+
+                    <button id="compareBtn" class="btn-secondary" title="Run selected scenarios side-by-side">
+                        COMPARE MODELS
+                    </button>
+
+                    <button id="emStatus" class="em-status" type="button" aria-label="Electricity Maps status">
+                        <span class="em-status-dot"></span>
+                    </button>
+
+                    <div class="settings-wrapper">
+                        <button id="settingsBtn" class="btn-settings" title="Telemetry &amp; grid settings">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </button>
+
+                        <div id="settingsPanel" class="settings-panel hidden">
+                            <h3>TELEMETRY SOURCE</h3>
+                            <select id="providerSelect"></select>
+                            <p id="providerDesc" class="formula-desc"></p>
+
+                            <h3 class="settings-section">COMPONENTS &amp; MODELS</h3>
+                            <div id="cfgComponents" class="components-grid"></div>
+
+                            <h3 class="settings-section">GRID &amp; INFRASTRUCTURE</h3>
+                            <div class="settings-row">
+                                <label title="Region-level grid carbon intensity, gCO2e per kWh">Carbon Intensity (gCO2/kWh)</label>
+                                <input type="number" id="cfgCarbonIntensity" value="350" min="0" max="1000" step="1" class="settings-input">
+                            </div>
+                            <div class="settings-row">
+                                <label title="Power Usage Effectiveness, the data-centre overhead multiplier">PUE</label>
+                                <input type="number" id="cfgPUE" value="1.58" min="1" max="3" step="0.01" class="settings-input">
+                            </div>
+                            <div class="settings-row">
+                                <label title="Adds the always-on cluster carbon on top of the per-step active compute. Configured per profile and switches off cleanly when no clusters are declared.">Cluster-amortized carbon</label>
+                                <input type="checkbox" id="cfgAmortized" checked class="settings-checkbox">
+                            </div>
+
+                            <h3 class="settings-section">AGGREGATION</h3>
+                            <div class="settings-row">
+                                <label title="CloudWatch metric window for AWS-Direct telemetry">CloudWatch window</label>
+                                <select id="cfgAggPeriod" class="settings-input">
+                                    <option value="900">Last 15 min</option>
+                                    <option value="3600" selected>Last 1 hour</option>
+                                    <option value="14400">Last 4 hours</option>
+                                    <option value="86400">Last 24 hours</option>
+                                    <option value="604800">Last 7 days</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tab-bar" role="tablist" aria-label="Main sections">
+            <!-- Hamburger button: visible only on small screens via CSS.
+                 Toggles .tab-bar-open on the nav so the tabs slide down as
+                 a vertical panel instead of trying to fit on one line. -->
+            <button id="tabMenuToggle" class="tab-menu-toggle" type="button"
+                    aria-controls="tabMenuList" aria-expanded="false"
+                    aria-label="Open navigation menu">
+                <span class="tab-menu-icon" aria-hidden="true"><i></i></span>
+                <span class="tab-menu-label" id="tabMenuLabel">OVERVIEW</span>
+            </button>
+            <div id="tabMenuList" class="tab-menu-list">
+                <button class="tab active" data-tab="overview"   role="tab" aria-selected="true">OVERVIEW</button>
+                <button class="tab"        data-tab="run"        role="tab">LIVE RUN</button>
+                <button class="tab"        data-tab="workflow"   role="tab">WORKFLOW EDITOR</button>
+                <button class="tab"        data-tab="constants"  role="tab">COEFFICIENTS</button>
+                <button class="tab"        data-tab="compare"    role="tab">COMPARE</button>
+                <button class="tab"        data-tab="map"        role="tab">CARBON MAP</button>
+                <button class="tab"        data-tab="experiment" role="tab">EXPERIMENT</button>
+                <button class="tab"        data-tab="glossary"   role="tab">GLOSSARY</button>
+                <button class="tab tab-right" data-tab="credentials" role="tab">CREDENTIALS</button>
+            </div>
+        </nav>
+
+        <!-- Overview tab -->
+        <section class="tab-panel" data-tab-panel="overview">
+            <div id="overviewRoot" class="overview-root"></div>
+        </section>
+
+        <!-- Live tab -->
+        <section class="tab-panel hidden" data-tab-panel="run">
+            <div class="help-banner">
+                Run the workflow to investigate its carbon footprint. The Workflow Editor can be used to configure the steps.
+            </div>
+
+            <div id="nodeTrack" class="node-track"></div>
+
+            <div id="subStepPanel" class="substep-panel hidden">
+                <div class="substep-header">
+                    <span class="substep-title" id="subStepTitle">Sub-Steps</span>
+                    <span class="substep-stage" id="subStepStage"></span>
+                </div>
+                <div id="subStepList" class="substep-list"></div>
+            </div>
+
+            <div class="main-monitor">
+                <div id="idleState" class="monitor-idle">
+                    Press <strong data-brand="runButton">RUN WORKFLOW</strong> to start a carbon-measured run.
+                    Switch to <strong>Workflow Editor</strong> to edit steps, set static values, or bind operations to AWS resources.
+                </div>
+
+                <div id="activeState" class="monitor-active hidden">
+                    <div class="system-status">PROCESSING</div>
+                    <h2 id="currentStepLabel">--</h2>
+                    <div id="currentAction" class="action-text">--</div>
+
+                    <div class="live-metrics">
+                        <div class="metric">
+                            <span class="metric-label-group">
+                                <span class="label">STEP EMISSIONS</span>
+                                <button type="button" class="info-icon" aria-label="What does Step Emissions mean?"
+                                        title="CO₂e emitted during the currently running workflow step. Includes operational electricity and a share of embodied hardware carbon.">?</button>
+                            </span>
+                            <span class="value highlight" id="currentNodeCo2">0.0000 kg</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label-group">
+                                <span class="label">ACCUMULATED CO₂e</span>
+                                <button type="button" class="info-icon" aria-label="What does Accumulated CO2e mean?"
+                                        title="Running total of CO₂e across all completed steps so far in this run.">?</button>
+                            </span>
+                            <span class="value" id="runningTotalCo2">0.0000 kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="completedState" class="monitor-completed hidden">
+                    <div class="system-status success">WORKFLOW COMPLETED</div>
+                    <h2>WORKFLOW CARBON FOOTPRINT</h2>
+                    <div class="live-metrics final">
+                        <div class="metric">
+                            <span class="metric-label-group">
+                                <span class="label">TOTAL EMISSIONS (CO₂e)</span>
+                                <button type="button" class="info-icon" aria-label="What does Total Emissions mean?"
+                                        title="Operational emissions plus embodied emissions, in kg CO₂e.">?</button>
+                            </span>
+                            <span class="value highlight" id="finalTotalCo2">0.0000 kg</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label-group">
+                                <span class="label">OPERATIONAL</span>
+                                <button type="button" class="info-icon" aria-label="What does Operational mean?"
+                                        title="CO₂e from electricity consumed while the workflow ran: energy (kWh) × grid intensity (gCO₂/kWh) × PUE. This is what changes when you move regions or change the hour of day.">?</button>
+                            </span>
+                            <span class="value" id="finalOperationalCo2">0.0000 kg</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label-group">
+                                <span class="label">EMBODIED</span>
+                                <button type="button" class="info-icon" aria-label="What does Embodied mean?"
+                                        title="Emissions from making the server hardware, not from running it.">?</button>
+                            </span>
+                            <span class="value" id="finalEmbodiedCo2">0.0000 kg</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label-group">
+                                <span class="label">TOTAL ENERGY</span>
+                                <button type="button" class="info-icon" aria-label="What does Total Energy mean?"
+                                        title="Total electricity in kWh used across all operations. It is the same in every region. Only the CO₂ changes with how clean the grid is.">?</button>
+                            </span>
+                            <span class="value" id="finalTotalEnergy">0.0000 kWh</span>
+                        </div>
+                    </div>
+                    <div id="emissionsBreakdown" class="emissions-breakdown hidden"
+                         aria-label="Emissions breakdown by compute category"></div>
+                </div>
+
+                <div id="liveCalcPanel" class="live-calc-panel hidden">
+                    <div class="live-calc-header">
+                        <span>LIVE CALCULATION</span>
+                        <span id="liveCalcStep" class="live-calc-step"></span>
+                    </div>
+                    <div id="liveCalcBody" class="live-calc-body"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow Editor Tab -->
+        <section class="tab-panel hidden" data-tab-panel="workflow">
+            <div class="help-banner">
+                Edit steps, operations, compute instances, run counts and values. Import, export, or load a preset from the toolbar.
+            </div>
+            <div id="workflowConfigRoot" class="workflow-config-root"></div>
+        </section>
+
+        <!-- Coeff Tab -->
+        <section class="tab-panel hidden" data-tab-panel="constants">
+            <div class="help-banner">
+                Coefficients used by the framework.
+            </div>
+            <div id="coefficientsRoot" class="coefficients-root"></div>
+        </section>
+
+        <!-- Compare Tab -->
+        <section class="tab-panel hidden" data-tab-panel="compare">
+            <div id="comparisonPanel" class="comparison-panel">
+                <div class="cmp-header">
+                    <h2>MODEL COMPARISON</h2>
+                </div>
+
+                <div class="cmp-layout">
+                    <div class="cmp-column cmp-scenarios-col">
+                        <h4>SCENARIOS</h4>
+                        <div id="cmpScenarios" class="cmp-scenarios-list"></div>
+                        <p class="cmp-hint">Pick two or more, then press <strong>COMPARE MODELS</strong> at the top of the screen.</p>
+                    </div>
+                </div>
+
+                <div id="cmpResults" class="cmp-results"></div>
+            </div>
+        </section>
+
+        <!-- Carbon Map Tab — compare a recorded run against any other region. -->
+        <section class="tab-panel hidden" data-tab-panel="map">
+            <div class="help-banner">
+                Pick a previous workflow run, then click a country to see what the same workload would have emitted there.
+            </div>
+            <div id="carbonMapRoot"></div>
+        </section>
+
+        <!-- Experiment Tab -->
+        <section class="tab-panel hidden" data-tab-panel="experiment">
+            <div id="experimentRoot" class="experiment-root"></div>
+        </section>
+
+        <!-- Glossary Tab -->
+        <section class="tab-panel hidden" data-tab-panel="glossary">
+            <div id="glossaryRoot" class="glossary-root"></div>
+        </section>
+
+        <!-- Credentials Tab -->
+        <section class="tab-panel hidden" data-tab-panel="credentials">
+            <div class="help-banner">
+                Overrides for credentials, endpoints and branding, saved in this browser only.
+            </div>
+            <div id="credentialsRoot" class="credentials-root"></div>
+        </section>
+
+    </div>
+
+    <div id="nodePopover" class="node-popover hidden"></div>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="src/config/config.js"></script>
+    <script type="module" src="src/app.js?v=25"></script>
+</body>
+</html>

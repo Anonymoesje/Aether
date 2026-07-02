@@ -1,0 +1,138 @@
+/* settings.css — right-hand drop-down settings panel (telemetry, grid, multipliers) */
+
+.settings-panel {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-4);
+    width: 460px;
+    max-width: calc(100vw - var(--space-4));
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Carbon-map floating UI lives at z-index 1000; the header dropdown
+       has to land on top of any tab content (settings is global, the
+       tab is local). */
+    z-index: 2000;
+    box-shadow: var(--shadow-card);
+}
+.settings-panel h3 {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    letter-spacing: var(--tracking-wider);
+    margin-bottom: var(--space-3);
+    font-weight: var(--fw-semibold);
+}
+.settings-panel select {
+    width: 100%;
+    background: var(--color-surface-well);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    font-size: var(--fs-base);
+    margin-bottom: var(--space-3);
+    cursor: pointer;
+    outline: none;
+}
+.settings-panel select:focus  { border-color: var(--color-primary); }
+.settings-panel select option { background: var(--color-surface); }
+
+.formula-desc {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+.settings-section { margin-top: var(--space-4); }
+
+/* ─── Components & models grid ─────────────────────────────────── */
+.components-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: var(--space-2);
+}
+.components-grid .component-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 150px) minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-1) 0;
+    margin-bottom: 0;
+}
+.component-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    user-select: none;
+    min-width: 0;
+    overflow: hidden;
+}
+.component-toggle span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.component-toggle input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+.component-toggle input[type="checkbox"]:checked + span {
+    color: var(--color-text);
+    font-weight: var(--fw-semibold);
+}
+.components-grid select.component-model {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.4rem;
+    text-overflow: ellipsis;
+    flex: none;
+}
+.components-grid select.component-model option { background: var(--color-surface); font-size: 0.75rem; }
+
+/* ─── Generic settings rows ────────────────────────────────────── */
+.settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    gap: var(--space-2);
+}
+.settings-row label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.settings-input {
+    width: 90px;
+    flex-shrink: 0;
+    background: var(--color-surface-well);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.3rem var(--space-2);
+    font-size: 0.8rem;
+    outline: none;
+    text-align: right;
+}
+.settings-input:focus        { border-color: var(--color-primary); }
+select.settings-input        { width: 170px; text-align: left; cursor: pointer; }
+select.settings-input option { background: var(--color-surface); }

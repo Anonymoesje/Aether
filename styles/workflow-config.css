@@ -1,0 +1,555 @@
+/* workflow-config.css — Workflow Editor: steps, operations, static values, AWS bindings */
+
+.workflow-config-root { font-size: var(--fs-base); }
+
+.we-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0 var(--space-3);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+}
+
+/* Identity: name + id stacked, occupies the flexible left of the toolbar. */
+.we-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+.we-name-input,
+.we-id-input {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--color-text);
+    padding: 4px 6px;
+    border-radius: var(--radius-md);
+    width: 100%;
+    transition: background 100ms, border-color 100ms;
+}
+.we-name-input {
+    font-size: 0.95rem;
+    font-weight: var(--fw-semibold);
+}
+.we-id-input {
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+    padding: 2px 6px;
+}
+.we-name-input:hover, .we-id-input:hover,
+.we-name-input:focus, .we-id-input:focus {
+    background: var(--color-surface-well);
+    border-color: var(--color-border);
+    color: var(--color-text);
+    outline: none;
+}
+
+.we-save-group {
+    display: flex; align-items: center; gap: var(--space-2);
+    flex-shrink: 0;
+}
+.we-dirty-state {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+.we-save-group.is-dirty .we-dirty-state {
+    color: #f59e0b;
+    font-weight: var(--fw-semibold);
+}
+
+.we-actions {
+    display: flex; align-items: center; gap: var(--space-2);
+    flex-shrink: 0;
+}
+.we-preset-select { min-width: 160px; }
+
+.we-btn-sm {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    line-height: 1;
+}
+
+.we-add-step-tile {
+    display: block;
+    width: 100%;
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    text-align: center;
+    background: transparent;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+    transition: border-color 120ms, color 120ms, background 120ms;
+}
+.we-add-step-tile:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-surface-well);
+}
+
+.we-info {
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    background: var(--color-surface-well);
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
+}
+.we-info em { color: var(--color-primary); font-style: normal; }
+
+/* Collapsible "About embodied carbon" callout. Lives between the
+   provider banner and the filter bar; collapsed by default so it doesn't
+   crowd the editor. */
+.we-embodied-callout {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-soft);
+    border-left: 3px solid #c9a227;
+    border-radius: var(--radius-md);
+    background: rgba(201, 162, 39, 0.06);
+    font-size: var(--fs-sm);
+}
+.we-embodied-callout > summary {
+    cursor: pointer;
+    color: var(--color-text);
+    font-weight: var(--fw-semibold);
+    list-style: none;
+    user-select: none;
+}
+.we-embodied-callout > summary::-webkit-details-marker { display: none; }
+.we-embodied-callout > summary::before { content: '▸ '; color: #c9a227; }
+.we-embodied-callout[open] > summary::before { content: '▾ '; }
+.we-embodied-body {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    line-height: 1.45;
+}
+.we-embodied-body p { margin: 0 0 var(--space-2); }
+.we-embodied-body p:last-child { margin-bottom: 0; }
+.we-embodied-body code { background: var(--color-surface-sunk); padding: 1px 4px; border-radius: 3px; font-family: var(--font-mono); }
+.we-embodied-body em { color: var(--color-text); font-style: normal; }
+
+/* Workflow-level filter and bulk-collapse controls. */
+.we-filter-bar {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    align-items: center;
+}
+.we-filter-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.we-filter-input::-webkit-search-cancel-button { cursor: pointer; }
+
+.we-empty {
+    text-align: center;
+    padding: var(--space-6);
+    color: var(--color-text-muted);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.we-input {
+    background: var(--color-surface-well);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 6px 8px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-base);
+    font-size: 0.78rem;
+}
+.we-input:focus { outline: none; border-color: var(--color-primary); }
+
+.we-step {
+    margin-bottom: 0.6rem;
+    background: var(--color-surface-sunk);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+}
+.we-step-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+.we-step-summary::-webkit-details-marker { display: none; }
+.we-step-summary > * { min-width: 0; }
+
+.we-step-badge {
+    width: 28px; height: 28px;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: var(--fs-base); font-weight: var(--fw-bold);
+    flex-shrink: 0;
+}
+/* Always-on / cross-cutting steps get a muted badge so the sequential
+   pipeline is visually distinct from steps that run alongside it. */
+.we-step-badge-unnumbered {
+    background: var(--color-surface-well);
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1;
+}
+.we-step-badge-editable { cursor: pointer; }
+.we-step-badge-editable:hover { outline: 1px solid var(--color-primary); }
+/* "Active" state for icon-buttons that act as a toggle (e.g. the
+   hide-number toggle in the step header). */
+.we-icon-btn-active {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    border-color: transparent;
+}
+
+/* Stack the step label and stage vertically so long labels (e.g.
+   "Internal enrichment for proposal") no longer crowd the stage chip on
+   the same line. The wrapper is a flex column that takes the remaining
+   space in the summary row. */
+.we-step-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.we-step-label {
+    font-weight: var(--fw-semibold);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.we-step-stage {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    /* Narrow stage input so it doesn't stretch full row width below the
+       label; long stage names still render on one line. */
+    align-self: flex-start;
+    width: auto;
+    min-width: 120px;
+    max-width: 60%;
+}
+.we-step-count {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+    margin-left: var(--space-2);
+}
+.we-step-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+/* Compact, modern icon buttons. Borderless by default, soft surface on
+   hover, no aggressive outlines. Keeps the row visually quiet. */
+.we-icon-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--color-text-muted);
+    border-radius: var(--radius-sm);
+    padding: 3px 7px;
+    font-size: 0.82rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 100ms, color 100ms, border-color 100ms;
+}
+.we-icon-btn:hover {
+    color: var(--color-text);
+    background: var(--color-surface-well);
+    border-color: var(--color-border);
+}
+.we-icon-btn.we-danger:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+.we-icon-btn:disabled { opacity: 0.35; cursor: default; }
+.we-icon-btn:disabled:hover { background: transparent; border-color: transparent; color: var(--color-text-muted); }
+
+.we-step-aws-actions {
+    margin: var(--space-3) 0;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface-well);
+    border-radius: var(--radius-md);
+    display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap;
+}
+.we-aws-status { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.we-aws-detail-toggle { color: var(--color-primary); cursor: pointer; text-decoration: underline; margin-left: 6px; }
+.we-aws-detail {
+    margin-top: var(--space-2); padding: var(--space-2);
+    background: var(--color-surface-sunk); border-radius: var(--radius-md);
+    font-family: var(--font-mono); font-size: 0.74rem;
+    width: 100%;
+}
+.we-aws-detail.hidden { display: none; }
+.we-aws-row {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: var(--space-2); padding: 2px 0;
+    border-bottom: 1px solid var(--color-border-soft);
+}
+.we-aws-row-bad span:last-child { color: #ef4444; }
+
+.we-op-table { margin-top: 0.6rem; transition: background-color 120ms ease; }
+.we-op-table.we-drop-table { background-color: rgba(99, 102, 241, 0.08); }
+
+/* Compact single-row layout: drag | label | component | instance | static-or-aws |
+   runcount | actions. Flexible cells use minmax(0, Nfr) so long content
+   ellipsises instead of pushing the row past the container edge. Fixed-width
+   cells (instance dropdown, runcount input, action buttons) get exact pixel
+   columns so the row reads consistently across operations. */
+.we-op-row {
+    display: grid;
+    grid-template-columns:
+        16px                  /* drag handle */
+        minmax(0, 2fr)        /* op label + id */
+        minmax(0, 1.1fr)      /* component name */
+        170px                 /* instance dropdown (fits "Lambda 1024MB (x86_64)") */
+        minmax(0, 1.8fr)      /* static values OR aws binding */
+        115px                 /* run-count input (72 px) + default (×NNN) + gap */
+        82px;                 /* up / down / delete */
+    gap: var(--space-2);
+    align-items: center;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.78rem;
+    border-bottom: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-sm);
+    transition: background 100ms ease, opacity 100ms ease, box-shadow 100ms ease;
+}
+.we-op-row:not(.we-op-row-head):hover { background: var(--color-surface-well); }
+.we-op-row > * { min-width: 0; }
+
+.we-drag-handle {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: grab;
+    user-select: none;
+    text-align: center;
+}
+.we-op-row[draggable="true"]:active .we-drag-handle { cursor: grabbing; }
+
+.we-op-row.we-dragging   { opacity: 0.4; }
+.we-op-row.we-drop-before { box-shadow: inset 0 2px 0 var(--color-primary); }
+.we-op-row.we-drop-after  { box-shadow: inset 0 -2px 0 var(--color-primary); }
+.we-op-row-head {
+    color: var(--color-text-muted);
+    font-size: 0.66rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    border-bottom-color: var(--color-border);
+    padding-bottom: var(--space-2);
+}
+.we-op-row:last-child { border-bottom: none; }
+
+.we-op-incomplete {
+    box-shadow: inset 3px 0 0 #f59e0b;
+    background: rgba(245, 158, 11, 0.04);
+}
+
+.we-op-label-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.we-op-label  {
+    font-weight: var(--fw-semibold);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.we-op-id     {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.we-op-component { font-size: 0.78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.we-op-instance  { font-family: var(--font-mono); font-size: 0.78rem; min-width: 0; }
+
+/* Searchable compute-instance combobox -- replaces the old <select> for
+   the Compute instance column. Trigger is a button styled to match
+   .we-input; the panel is a shared singleton attached to <body>. */
+button.we-combobox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    background: var(--color-surface-well);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 5px 8px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 100ms, background 100ms;
+    min-width: 0;
+}
+button.we-combobox:hover            { border-color: var(--color-primary); }
+button.we-combobox.we-combobox-open { border-color: var(--color-primary); background: var(--color-surface-sunk); }
+button.we-combobox .we-combobox-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+button.we-combobox .we-combobox-caret {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    line-height: 1;
+}
+
+.we-static-cell, .we-aws-cell {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    align-items: center;
+    min-width: 0;
+}
+.we-static-cell label {
+    display: flex; flex-direction: column; gap: 2px;
+    font-size: 0.6rem; letter-spacing: var(--tracking-wide);
+    color: var(--color-text-muted); text-transform: uppercase;
+}
+/* 72 px fits 4-digit values ("1024") and the "auto" placeholder without
+   clipping at our 0.78 rem mono font; 56 px was too tight on small screens. */
+.we-static-input { width: 72px; text-align: right; font-family: var(--font-mono); }
+.we-aws-type   { width: 76px; }
+.we-aws-id     { flex: 1 1 120px; min-width: 0; font-family: var(--font-mono); }
+.we-aws-region { width: 110px; font-family: var(--font-mono); }
+
+.we-op-runcount { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.we-op-default  { color: var(--color-text-muted); font-family: var(--font-mono); font-size: 0.7rem; flex-shrink: 0; }
+.we-op-input    { width: 72px; text-align: right; font-family: var(--font-mono); min-width: 0; }
+
+.we-op-actions { display: flex; gap: 2px; justify-content: flex-end; }
+.we-op-actions .we-icon-btn { padding: 3px 6px; font-size: 0.85rem; }
+
+.we-add-op {
+    padding: var(--space-2) var(--space-3);
+    text-align: center;
+    border-top: 1px dashed var(--color-border);
+    margin-top: var(--space-2);
+}
+
+/* Only below ~1000 px does the seven-column grid become genuinely too
+   tight to read; at that point collapse to a stacked single-column layout
+   and hide the column-header row. Above 1000 px the compact horizontal
+   row is preserved. */
+@media (max-width: 1000px) {
+    .we-op-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
+    }
+    .we-op-row-head { display: none; }
+    .we-op-actions { justify-content: flex-start; }
+}
+
+/* Searchable-select shared popover. Singleton attached to <body>, so its
+   selectors live outside the workflow editor root. Positioned absolutely
+   by JavaScript; the styles below cover the visuals only. */
+.we-combobox-panel {
+    position: absolute;
+    z-index: 1000;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    width: 320px;
+    max-width: calc(100vw - 16px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.we-combobox-panel.hidden { display: none; }
+.we-combobox-search-wrap {
+    padding: 8px;
+    border-bottom: 1px solid var(--color-border-soft);
+    background: var(--color-surface-sunk);
+}
+.we-combobox-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    background: var(--color-surface-well);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-base);
+    font-size: 0.82rem;
+}
+.we-combobox-search:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+.we-combobox-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+.we-combobox-group {
+    padding: 6px 12px 2px;
+    font-size: 0.66rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    position: sticky;
+    top: 0;
+    background: var(--color-surface);
+    z-index: 1;
+}
+.we-combobox-item {
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 60ms;
+}
+.we-combobox-item .we-combobox-item-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+.we-combobox-item:hover,
+.we-combobox-item.we-combobox-active {
+    background: var(--color-surface-well);
+}
+.we-combobox-item.we-combobox-selected {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+.we-combobox-item.we-combobox-selected.we-combobox-active {
+    background: var(--color-primary-soft);
+    /* keep selected colour even while keyboard-active */
+}
+.we-combobox-item.hidden,
+.we-combobox-group.hidden { display: none; }
+.we-combobox-empty {
+    padding: 16px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+}
+.we-combobox-empty.hidden { display: none; }

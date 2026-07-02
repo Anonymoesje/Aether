@@ -1,0 +1,179 @@
+/* comparison.css — scenario comparison tab + AWS CCFT overlay */
+
+.comparison-panel {
+    width: 100%;
+    max-width: 1400px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8) var(--space-10);
+    box-shadow: var(--shadow-card);
+}
+
+.cmp-header {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+.cmp-header h2 { font-size: var(--fs-lg); letter-spacing: var(--tracking-wide); margin-bottom: var(--space-1); }
+.cmp-subtitle  { font-size: 0.78rem; color: var(--color-text-muted); }
+
+.cmp-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+}
+.cmp-column h4 {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    letter-spacing: var(--tracking-wider);
+    margin-bottom: var(--space-3);
+    font-weight: var(--fw-semibold);
+}
+.cmp-hint { font-size: var(--fs-sm); color: var(--color-text-muted); margin-top: var(--space-2); line-height: 1.5; }
+
+/* ─── Scenario checklist ──────────────────────────────────────── */
+.cmp-scenarios-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.cmp-scenario {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.15rem 0.6rem;
+    padding: 0.45rem var(--space-2);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-sunk);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+.cmp-scenario:hover { border-color: var(--color-border); }
+.cmp-scenario input[type=checkbox] {
+    accent-color: var(--color-primary);
+    grid-row: span 2;
+    align-self: center;
+}
+.cmp-scenario-name    { font-size: 0.8rem; font-weight: var(--fw-semibold); color: var(--color-text); }
+.cmp-scenario-summary { font-size: 0.7rem; color: var(--color-text-muted); line-height: 1.4; }
+
+/* ─── AWS CCFT overlay ────────────────────────────────────────── */
+.aws-file-label {
+    display: inline-block;
+    padding: 0.45rem 0.8rem;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    margin-top: 0.25rem;
+}
+.aws-file-label:hover { color: var(--color-text); border-color: var(--color-primary); }
+.aws-file-label input { display: none; }
+
+.aws-status { font-size: 0.74rem; color: var(--color-text-muted); margin-top: var(--space-2); }
+.aws-status[data-kind="ok"]    { color: var(--color-primary); }
+.aws-status[data-kind="error"] { color: var(--color-danger); }
+
+.aws-summary { margin-top: var(--space-3); font-size: 0.78rem; }
+.aws-summary .aws-total {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-2);
+}
+.aws-summary .aws-label {
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+}
+.aws-summary .aws-value  { font-size: 1.1rem; color: var(--color-primary); font-family: var(--font-mono); font-weight: var(--fw-bold); }
+.aws-summary .aws-meta   { font-size: 0.68rem; color: var(--color-text-muted); margin-left: auto; }
+
+.aws-summary .aws-scopes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    margin-bottom: var(--space-2);
+}
+.aws-summary .aws-scopes > div {
+    display: flex; flex-direction: column;
+    padding: 0.4rem var(--space-2);
+    background: var(--color-surface-well);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.72rem;
+}
+.aws-summary .aws-scopes > div span:first-child { color: var(--color-text-muted); font-size: var(--fs-xs); letter-spacing: 0.5px; }
+.aws-summary .aws-scopes > div span:last-child  { color: var(--color-text); font-family: var(--font-mono); }
+
+.aws-summary .aws-breakdowns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.aws-summary .aws-breakdowns h5 { font-size: 0.68rem; color: var(--color-text-muted); margin-bottom: 0.3rem; }
+.aws-summary .aws-breakdowns ul { list-style: none; padding: 0; font-size: 0.72rem; }
+.aws-summary .aws-breakdowns li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid var(--color-primary-faint);
+}
+.aws-summary .aws-breakdowns li span:last-child { color: var(--color-primary); font-family: var(--font-mono); }
+
+/* ─── Results tables ──────────────────────────────────────────── */
+.cmp-results { padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.cmp-results:empty { display: none; }
+.cmp-heading { font-size: var(--fs-base); letter-spacing: var(--tracking-wide); margin: var(--space-4) 0 var(--space-2); }
+
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.cmp-table th, .cmp-table td {
+    text-align: left;
+    padding: 0.45rem var(--space-2);
+    border-bottom: 1px solid var(--color-border-soft);
+    vertical-align: middle;
+}
+.cmp-table th { font-size: 0.68rem; letter-spacing: 0.5px; color: var(--color-text-muted); }
+
+.cmp-table .cmp-total,
+.cmp-table .cmp-op,
+.cmp-table .cmp-emb,
+.cmp-table .cmp-energy {
+    font-family: var(--font-mono);
+    text-align: right;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+.cmp-table .cmp-name       { color: var(--color-text); font-weight: var(--fw-semibold); min-width: 230px; }
+.cmp-table .cmp-bar-header { min-width: 200px; }
+.cmp-table .cmp-bar-cell   { min-width: 200px; }
+.cmp-table .cmp-bar {
+    height: 10px; min-width: 2px;
+    background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+    border-radius: var(--radius-sm);
+}
+.cmp-bar-aws { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+.cmp-table .cmp-delta          { font-family: var(--font-mono); font-size: 0.72rem; }
+.cmp-table .cmp-delta.baseline { color: var(--color-text-muted); font-style: italic; }
+.cmp-table .cmp-delta.pos      { color: #f97316; }
+.cmp-table .cmp-delta.neg      { color: var(--color-primary); }
+
+.cmp-aws-row { background: rgba(245, 158, 11, 0.05); }
+
+.cmp-step-matrix th, .cmp-step-matrix td {
+    font-size: 0.72rem;
+    padding: 0.35rem var(--space-2);
+    text-align: right;
+    font-family: var(--font-mono);
+}
+.cmp-step-matrix .cmp-step-name { text-align: left; font-family: var(--font-ui); color: var(--color-text-muted); }
+.cmp-step-matrix tbody tr:hover { background: var(--color-primary-faint); }
+
+.cmp-actions { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+
+@media (max-width: 1000px) {
+    .cmp-layout { grid-template-columns: 1fr; }
+    .cmp-table .cmp-name { min-width: 160px; }
+    .cmp-table .cmp-bar-header, .cmp-table .cmp-bar-cell { min-width: 120px; }
+}

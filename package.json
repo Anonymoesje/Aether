@@ -1,0 +1,14 @@
+{
+  "name": "aether-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Per-transaction carbon attribution workbench for cloud-hosted workflows, built on the Aether framework.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node test/validate-models.mjs && node test/compare-scenarios.mjs && node test/carbon-map-timeline.mjs && node test/experiment-intensity.mjs",
+    "test:carbon-map": "node test/carbon-map-timeline.mjs && node test/carbon-map-api.mjs && node test/carbon-map-load-sim.mjs",
+    "serve": "python3 -m http.server 8080",
+    "backend": "node server/index.js"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "scaw-server",
+  "version": "2.0.0",
+  "description": "Backend proxy for AWS CloudWatch telemetry — Software Carbon Attribution Workbench",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch": "^3.658.0",
+    "@aws-sdk/client-ecs": "^3.658.0",
+    "@aws-sdk/client-lambda": "^3.658.0",
+    "@aws-sdk/client-sts": "^3.658.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

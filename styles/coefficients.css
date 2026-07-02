@@ -1,0 +1,79 @@
+/* coefficients.css — editable model coefficients tab */
+
+.coefficients-root { font-size: var(--fs-base); }
+
+.coef-toolbar {
+    display: flex; align-items: center; gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+}
+.coef-hint { font-size: 0.72rem; color: var(--color-text-muted); }
+
+.coef-group {
+    margin-bottom: 0.6rem;
+    background: var(--color-surface-sunk);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+}
+.coef-group > summary {
+    display: flex; gap: var(--space-2); align-items: center;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+.coef-group > summary::-webkit-details-marker { display: none; }
+.coef-group-label {
+    font-weight: var(--fw-semibold);
+    color: var(--color-primary);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+.coef-group-count { margin-left: auto; font-size: 0.7rem; color: var(--color-text-muted); }
+
+.coef-note {
+    margin: 0.5rem 0 0.2rem;
+    padding: 0.55rem 0.7rem;
+    background: var(--color-surface-well);
+    border-left: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+.coef-note code, .coef-note { font-family: inherit; }
+
+.coef-model {
+    padding: var(--space-2) var(--space-2);
+    margin-top: 0.4rem;
+    background: var(--color-surface-well);
+    border-radius: var(--radius-md);
+}
+.coef-model-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+.coef-model-name { color: var(--color-text); font-weight: var(--fw-semibold); font-size: 0.8rem; }
+.coef-model-id   { color: var(--color-text-muted); font-size: 0.7rem; }
+
+.coef-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 120px;
+    gap: 0.6rem;
+    align-items: center;
+    padding: var(--space-1) 0;
+    font-size: 0.78rem;
+}
+.coef-row label { color: var(--color-text-muted); }
+.coef-input {
+    background: var(--color-surface-well);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 0.35rem var(--space-2);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-align: right;
+}
+.coef-input:focus { outline: none; border-color: var(--color-primary); }
+.coef-original    { color: var(--color-text-ghost); font-size: 0.68rem; font-family: var(--font-mono); }
+.coef-empty       { color: var(--color-text-muted); font-size: var(--fs-sm); padding: 0.4rem 0; }

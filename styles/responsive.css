@@ -1,0 +1,301 @@
+/*
+ * responsive.css — mobile + small-tablet adjustments.
+ *
+ * Imported LAST in main.css so its breakpoints override the desktop
+ * defaults. Three tiers:
+ *
+ *   ≤1024 px  — small laptop / tablet landscape: tighten dashboard padding,
+ *               relax the node-track to fit, narrower step labels.
+ *   ≤768 px  — tablet portrait / large phone: hamburger nav, vertical
+ *               node-track, stacked header, full-width settings sheet.
+ *   ≤480 px  — phone: single-column metrics, tighter chrome.
+ *
+ * Tab bar gets a hamburger button on small screens. The DOM is:
+ *
+ *   <nav class="tab-bar">
+ *     <button id="tabMenuToggle" class="tab-menu-toggle">…</button>
+ *     <div id="tabMenuList" class="tab-menu-list"> <button.tab>… </div>
+ *   </nav>
+ *
+ * Desktop: hide the toggle, show the list as a flex row (default tab-bar).
+ * Mobile: show the toggle, hide the list until `.tab-menu-open` is set on
+ * the nav, then drop the list down as a vertical panel.
+ */
+
+/* ============================================================
+ * Hamburger toggle (default: hidden on desktop)
+ * ============================================================ */
+.tab-menu-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-well);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    font-size: 0.78rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--tracking-wide);
+    cursor: pointer;
+    width: 100%;
+    justify-content: space-between;
+}
+.tab-menu-toggle:hover { border-color: var(--color-primary); }
+.tab-menu-icon {
+    width: 18px; height: 14px;
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    transition: transform var(--ease-base);
+}
+.tab-menu-icon::before,
+.tab-menu-icon::after,
+.tab-menu-icon > i {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+}
+.tab-menu-icon::before { top: 0; }
+.tab-menu-icon > i     { top: 6px; }
+.tab-menu-icon::after  { top: 12px; }
+.tab-menu-label { flex: 1 1 auto; text-align: left; }
+/* The list is the flex container at desktop sizes. The class .tab-menu-list
+   is invisible to layout at desktop -- it's effectively a transparent
+   wrapper that lets all .tab children participate in the .tab-bar flex
+   layout via `display: contents`. */
+.tab-menu-list { display: contents; }
+
+
+/* ============================================================
+ * Tier 1: small-laptop / tablet-landscape (≤1024 px)
+ * ============================================================ */
+@media (max-width: 1024px) {
+    body { padding: var(--space-4); }
+    .dashboard-container { padding: var(--space-8) var(--space-6); border-radius: var(--radius-xl); }
+    .dashboard-header { margin-bottom: var(--space-8); }
+
+    /* Tighten the node-label width so 11 nodes fit without overlap. */
+    .node-label-top { width: 80px; }
+}
+
+/* ============================================================
+ * Tier 2: tablet portrait / large phone (≤768 px)
+ * ============================================================ */
+@media (max-width: 768px) {
+    body { padding: var(--space-3); }
+    .dashboard-container {
+        padding: var(--space-6) var(--space-4);
+        border-radius: var(--radius-lg);
+    }
+
+    /* Header stacks vertically. */
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+        margin-bottom: var(--space-6);
+    }
+    .controls { align-items: stretch; width: 100%; }
+    .action-row { flex-wrap: wrap; }
+    .action-row .btn-primary,
+    .action-row .btn-secondary { flex: 1 1 140px; justify-content: center; }
+    .brand h1 { font-size: 1.5rem; }
+    .subtitle { font-size: 0.75rem; }
+
+    /* --- Hamburger nav --- */
+    .tab-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: none;
+        padding-bottom: 0;
+        position: relative;
+        /* Above the carbon-map floating panels (z-index 1000-1001) so the
+           expanded menu overlays the map detail box instead of hiding
+           behind it. */
+        z-index: 1200;
+    }
+    .tab-menu-toggle { display: inline-flex; }
+    .tab-menu-list {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        /* Absolute so the open menu overlays the content below (the map and
+           its detail panel) rather than pushing layout, and stays clickable
+           on top. */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1200;
+        margin-top: var(--space-2);
+        padding: var(--space-2);
+        background: var(--color-surface-sunk);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-elevated);
+    }
+    .tab-bar.tab-menu-open .tab-menu-list { display: flex; }
+    .tab-bar.tab-menu-open .tab-menu-toggle { border-color: var(--color-primary); }
+    .tab-bar.tab-menu-open .tab-menu-icon { transform: rotate(90deg); }
+    .tab-menu-list .tab {
+        width: 100%;
+        text-align: left;
+        border-radius: var(--radius-md);
+        border-bottom: none !important;
+        padding: var(--space-3) var(--space-4);
+    }
+    .tab-menu-list .tab.tab-right { margin-left: 0; }
+    .tab-menu-list .tab.active {
+        background: var(--color-primary-soft);
+        color: var(--color-primary);
+    }
+
+    /* --- Vertical node-track --- */
+    /* Pipeline becomes a vertical list: badge + short label + value per
+       row. No horizontal scrolling, no overlapping labels. The decorative
+       connector line is hidden -- a left rail handles that visually. */
+    .node-track {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-2);
+        padding-top: 0;
+        margin-bottom: var(--space-6);
+        overflow: visible;
+    }
+    .node-track::before { display: none; }
+    .node {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-2) var(--space-3);
+        background: var(--color-surface-well);
+        border: 1px solid var(--color-border-soft);
+        border-radius: var(--radius-md);
+    }
+    .node-label-top {
+        position: static;
+        width: auto;
+        top: auto;
+        font-size: 0.82rem;
+        line-height: 1.3;
+        text-align: left;
+        flex: 1 1 auto;
+        -webkit-line-clamp: unset;
+        display: block;
+    }
+    .node-circle {
+        position: static;
+        width: 32px; height: 32px;
+        flex-shrink: 0;
+    }
+    .node-value {
+        position: static;
+        top: auto;
+        opacity: 1;
+        font-size: 0.82rem;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    .node.active     { border-color: var(--color-primary); background: var(--color-primary-soft); }
+    .node.completed  { border-color: var(--color-primary-dark); }
+    .node-unnumbered { font-style: italic; opacity: 0.85; }
+
+    /* Help banner becomes a bit tighter. */
+    .help-banner { font-size: 0.75rem; padding: var(--space-2) var(--space-3); }
+
+    /* Live-metrics: two per row on phones. */
+    .live-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); padding: var(--space-3); }
+    .metric .value { font-size: 1.05rem; }
+
+    /* Substep row: stack the secondary fields. */
+    .substep-row {
+        grid-template-columns: 18px minmax(0, 1fr) 70px;
+        grid-template-rows: auto auto;
+        row-gap: 2px;
+        font-size: 0.74rem;
+    }
+    .substep-component { grid-column: 2 / 3; grid-row: 2; font-size: 0.66rem; }
+    .substep-power     { grid-column: 2 / 3; grid-row: 2; justify-self: end; text-align: right; }
+    .substep-co2       { grid-column: 3; grid-row: 1 / 3; align-self: center; }
+
+    /* Settings panel: bottom-anchored sheet so it never overflows the viewport. */
+    .settings-panel {
+        position: fixed !important;
+        left: var(--space-3) !important;
+        right: var(--space-3) !important;
+        top: auto !important;
+        bottom: var(--space-3);
+        width: auto !important;
+        max-width: none !important;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    /* Workflow editor: tighter toolbar wrapping. */
+    .we-toolbar { flex-wrap: wrap; gap: var(--space-2); }
+    .we-save-group, .we-actions { flex-wrap: wrap; }
+    .we-filter-bar { flex-wrap: wrap; }
+    .we-filter-input { min-width: 0; flex: 1 1 100%; }
+
+    /* Searchable-select popover: keep viewport margin. */
+    .we-combobox-panel { left: var(--space-2) !important; right: var(--space-2); min-width: 0 !important; max-width: calc(100vw - var(--space-4)); }
+    .we-combobox-list  { max-height: 50vh; }
+
+    /* Node hover popover -- pin to viewport edges. */
+    .node-popover {
+        left: var(--space-3) !important;
+        right: var(--space-3);
+        width: auto !important;
+        max-width: calc(100vw - var(--space-6));
+    }
+}
+
+/* ============================================================
+ * Tier 3: phone portrait (≤480 px)
+ * ============================================================ */
+@media (max-width: 480px) {
+    body { padding: var(--space-2); }
+    .dashboard-container { padding: var(--space-4) var(--space-3); }
+
+    .brand h1 { font-size: 1.25rem; letter-spacing: 0.5px; }
+    .subtitle { font-size: 0.68rem; letter-spacing: 0.5px; }
+    .region-tag { font-size: 0.65rem; padding: 0.15rem 0.5rem; }
+
+    .action-row .btn-primary,
+    .action-row .btn-secondary { font-size: 0.78rem; padding: var(--space-2) var(--space-3); }
+    .btn-settings { width: 36px; height: 36px; }
+
+    .live-metrics { grid-template-columns: 1fr; }
+
+    /* Node rows get slightly tighter on phones (already vertical from
+       tier 2). */
+    .node { padding: var(--space-2); gap: var(--space-2); }
+    .node-circle { width: 28px; height: 28px; font-size: 0.74rem; }
+    .node-label-top { font-size: 0.76rem; }
+    .node-value { font-size: 0.72rem; }
+
+    .main-monitor { padding: var(--space-4) var(--space-3); }
+    .monitor-active h2 { font-size: 1rem; }
+    .help-banner { font-size: 0.7rem; }
+}
+
+/* Disable hover-only affordances on touch devices so they don't get
+   stuck "stuck-hover" highlighting after a tap. */
+@media (hover: none) {
+    .we-icon-btn:hover { background: transparent; color: var(--color-text-muted); }
+    .substep-row:hover { background: transparent; }
+}
+
+/* Suppress horizontal page scroll just in case any wide child slips
+   through -- the hamburger and vertical track should make this
+   unnecessary, but this is a safety net. */
+html, body { max-width: 100%; }
+@media (max-width: 768px) {
+    body { overflow-x: hidden; }
+}

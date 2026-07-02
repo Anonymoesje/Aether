@@ -1,0 +1,7 @@
+{
+  "name": "orchestrator",
+  "version": "1.0.0",
+  "dependencies": {
+    "@aws-sdk/client-lambda": "^3.600.0"
+  }
+}
