@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: Aether Workbench
 message: >-
   If you use this software or the Aether carbon attribution
-  framework, please cite the accompanying master's thesis.
+  framework, please cite the accompanying thesis.
 type: software
 authors:
   - name: Aether Workbench contributors
@@ -10,12 +10,10 @@ repository-code: https://github.com/Anonymoesje/Aether
 license: PolyForm-Noncommercial-1.0.0
 references:
   - type: thesis
-    title: "TITLE OF THE THESIS"
+    title: >-
+      Carbon-Aware Cloud Architectures: Quantifying and Reducing
+      the Environmental Impact of Mortgage Applications
     authors:
-      - name: "AUTHOR NAME"
+      - name: Anonymous
     year: 2026
-    institution:
-      name: "INSTITUTION NAME"
-    notes: >-
-      Fill in the thesis title, author and institution before
-      the public release.
+    notes: Unpublished master's thesis.
