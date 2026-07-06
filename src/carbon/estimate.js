@@ -71,21 +71,20 @@ export function formatEnergy(kwh, compact = false) {
     return `${(kwh * 1e9).toFixed(d)} μWh`;
 }
 
-// Splits the run total into four categories for the breakdown card.
-// embodied is the hardware share including amortized cluster.
-// operationalIdle is the always-on cluster operational.
-// operationalAlwaysOn is per-call execution on container or ec2.
-// volatileCompute is per-call execution on lambda.
-const ALWAYS_ON_KINDS = new Set(['container', 'ec2']);
-const VOLATILE_KINDS  = new Set(['lambda']);
+// Splits the run total into three categories for the breakdown card.
+// embodied is the hardware share, including the amortized cluster.
+// operationalProvisioned is the always-on cluster (C1), both its
+// amortized cost and the per-call execution on container or ec2.
+// operationalServerless is per-call execution on lambda (C2).
+const PROVISIONED_KINDS = new Set(['container', 'ec2']);
+const SERVERLESS_KINDS  = new Set(['lambda']);
 const _unknownKindsWarned = new Set();
 
 export function getEmissionsBreakdown(report) {
     const grams = {
-        embodied:            0,
-        operationalIdle:     0,
-        operationalAlwaysOn: 0,
-        volatileCompute:     0,
+        embodied:               0,
+        operationalProvisioned: 0,
+        operationalServerless:  0,
     };
     for (const step of report?.steps ?? []) {
         for (const opResult of step.operations ?? []) {
@@ -96,16 +95,14 @@ export function getEmissionsBreakdown(report) {
             const op   = Number(opResult.estimate?.operationalCo2Grams) || 0;
             const em   = Number(opResult.estimate?.embodiedCo2Grams)    || 0;
             grams.embodied += em;
-            if (VOLATILE_KINDS.has(kind)) {
-                grams.volatileCompute += op;
-            } else if (ALWAYS_ON_KINDS.has(kind)) {
-                grams.operationalAlwaysOn += op;
+            if (SERVERLESS_KINDS.has(kind)) {
+                grams.operationalServerless += op;
             } else {
-                if (kind && !_unknownKindsWarned.has(kind)) {
-                    console.warn(`[emissions-breakdown] unknown instance kind "${kind}", counting as always-on`);
+                if (kind && !PROVISIONED_KINDS.has(kind) && !_unknownKindsWarned.has(kind)) {
+                    console.warn(`[emissions-breakdown] unknown instance kind "${kind}", counting as provisioned`);
                     _unknownKindsWarned.add(kind);
                 }
-                grams.operationalAlwaysOn += op;
+                grams.operationalProvisioned += op;
             }
         }
     }
@@ -113,20 +110,18 @@ export function getEmissionsBreakdown(report) {
     // attached it to the report.
     const amort = report?.totals?.amortized?.perUnit;
     if (amort) {
-        grams.embodied        += Number(amort.embodiedGrams)    || 0;
-        grams.operationalIdle += Number(amort.operationalGrams) || 0;
+        grams.embodied               += Number(amort.embodiedGrams)    || 0;
+        grams.operationalProvisioned += Number(amort.operationalGrams) || 0;
     }
-    const total = grams.embodied + grams.operationalIdle
-                + grams.operationalAlwaysOn + grams.volatileCompute;
+    const total = grams.embodied + grams.operationalProvisioned + grams.operationalServerless;
     grams.total = total;
     const pct = (v) => total > 0 ? (v / total) * 100 : 0;
     return {
         grams,
         percent: {
-            embodied:            pct(grams.embodied),
-            operationalIdle:     pct(grams.operationalIdle),
-            operationalAlwaysOn: pct(grams.operationalAlwaysOn),
-            volatileCompute:     pct(grams.volatileCompute),
+            embodied:               pct(grams.embodied),
+            operationalProvisioned: pct(grams.operationalProvisioned),
+            operationalServerless:  pct(grams.operationalServerless),
         },
     };
 }

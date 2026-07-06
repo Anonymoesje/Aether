@@ -205,7 +205,7 @@ export class HUDManager {
     }
 
     // Stacked bar showing how the total splits across hardware and the
-    // three kinds of electricity use.
+    // two kinds of operational compute.
     _renderEmissionsBreakdown(breakdown) {
         const root = document.getElementById('emissionsBreakdown');
         if (!root) return;
@@ -225,19 +225,16 @@ export class HUDManager {
             <div class="eb-title">Emissions breakdown</div>
             <div class="eb-bar" role="img" aria-label="Emissions breakdown stacked bar">
                 <span class="eb-seg eb-seg-embodied"  style="flex:${percent.embodied}"></span>
-                <span class="eb-seg eb-seg-idle"      style="flex:${percent.operationalIdle}"></span>
-                <span class="eb-seg eb-seg-alwayson"  style="flex:${percent.operationalAlwaysOn}"></span>
-                <span class="eb-seg eb-seg-volatile"  style="flex:${percent.volatileCompute}"></span>
+                <span class="eb-seg eb-seg-idle"      style="flex:${percent.operationalProvisioned}"></span>
+                <span class="eb-seg eb-seg-volatile"  style="flex:${percent.operationalServerless}"></span>
             </div>
             <div class="eb-legend">
-                ${row('eb-seg-embodied', 'Hardware embodied',        percent.embodied,            grams.embodied,
+                ${row('eb-seg-embodied', 'Hardware embodied',          percent.embodied,               grams.embodied,
                       'Emissions from making the hardware. Does not change with how much it runs.')}
-                ${row('eb-seg-idle',     'Operational · idle',       percent.operationalIdle,     grams.operationalIdle,
-                      'Electricity to keep always-on servers running even when no work happens.')}
-                ${row('eb-seg-alwayson', 'Operational · active',     percent.operationalAlwaysOn, grams.operationalAlwaysOn,
-                      'Electricity used by provisioned servers while the workflow runs.')}
-                ${row('eb-seg-volatile', 'Operational · serverless', percent.volatileCompute,     grams.volatileCompute,
-                      'Electricity used by serverless functions only while they run.')}
+                ${row('eb-seg-idle',     'Operational · provisioned',  percent.operationalProvisioned, grams.operationalProvisioned,
+                      'Electricity used by the always-on cluster, both its idle baseline and the active work of this run.')}
+                ${row('eb-seg-volatile', 'Operational · serverless',   percent.operationalServerless,  grams.operationalServerless,
+                      'Electricity used by serverless functions, only while they run.')}
             </div>`;
         root.classList.remove('hidden');
     }
