@@ -1,6 +1,6 @@
 # Aether Workbench
 
-A browser-based workbench for per-transaction carbon attribution of cloud-hosted software workflows, built on Aether, a composite carbon attribution framework. Define a workflow as a sequence of steps and operations, bind each operation to a compute instance and a telemetry source, and get an SCI-style carbon score per transaction. Attribution models from the literature can be swapped at runtime and compared against the same telemetry.
+Aether is a browser-based workbench for per-transaction carbon attribution of cloud-hosted software workflows. It is a composite carbon attribution framework. You can define a workflow as a sequence of steps and operations, bind each operation to a compute instance and a telemetry source, and get an SCI carbon score per transaction. Attribution models from the literature can be swapped at runtime and compared against the same telemetry.
 
 ## Why
 
@@ -18,7 +18,7 @@ Cloud providers expose no real-time hardware power data, so per-transaction carb
 
 ## Quick start
 
-No build step. Everything is plain ES modules.
+Run using ES modules.
 
 ```bash
 git clone https://github.com/Anonymoesje/Aether.git
@@ -26,7 +26,7 @@ cd Aether
 npm run serve        # http://localhost:8080
 ```
 
-The app starts with the example profile and the static telemetry provider, so it works fully offline. For live grid data, add an Electricity Maps API key in the Credentials tab.
+The app starts with the example profile and the static telemetry provider, so it works fully offline. For live grid data, you can add an Electricity Maps API key in the Credentials tab.
 
 Optional backend proxy (needed only for the AWS Direct telemetry provider):
 
@@ -41,7 +41,7 @@ Runtime defaults live in `src/config/config.js`. Anything sensitive (API keys, A
 
 ### Profiles
 
-A profile bundles everything that is specific to one organization: branding, theme colors, workflows, experiment presets, settings defaults, cluster amortization inputs and the Overview tab content. The framework code stays generic.
+Due to the generic nature, a profile is used to bundle everything that is specific to an organization and workflow: branding, theme colors, workflows, experiment presets, settings defaults, cluster amortization inputs and the Overview tab content.
 
 ```
 profiles/
@@ -63,7 +63,7 @@ To add your own organization, copy `profiles/example/`, adjust the data files, r
 | PoC Lambda | Experimental | Invokes a deployed demo Lambda via API Gateway. |
 | SAM Local | Experimental | Invokes a local demo Lambda via `sam local start-api` (see `sam-local/`). |
 
-Each provider is one self-registering file under `src/telemetry/`. To remove one, delete its file and its line in `src/telemetry/index.js`.
+Each provider is captured in a file under `src/telemetry/`. To remove one, delete its file and its line in `src/telemetry/index.js`.
 
 ## Testing
 
@@ -71,7 +71,7 @@ Each provider is one self-registering file under `src/telemetry/`. To remove one
 npm test
 ```
 
-Validates the component models against hand-computed reference values and exercises the comparison, timeline and experiment code paths.
+Validates the component models against reference values.
 
 ## Project structure
 
@@ -97,7 +97,7 @@ test/                model validation and integration tests
 
 ## Citation
 
-If you use this software or the Aether framework in academic or published work, please cite the accompanying thesis. Citation metadata is in [CITATION.cff](CITATION.cff).
+If you use this software or the Aether framework in academic or published work, please cite my thesis. Citation metadata is in [CITATION.cff](CITATION.cff).
 
 ## License
 
