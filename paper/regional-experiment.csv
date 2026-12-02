@@ -1,0 +1,97 @@
+scenario,region,aws_region,grid_g_per_kwh,renewable_pct,carbon_free_pct,time,co2e,unit
+single_workload,Paris,eu-west-3,16,36,100,02:00,45.44,mg_per_run
+single_workload,Paris,eu-west-3,16,36,100,08:00,46.59,mg_per_run
+single_workload,Paris,eu-west-3,16,36,100,14:00,48.33,mg_per_run
+single_workload,Paris,eu-west-3,16,36,100,16:00,48.33,mg_per_run
+single_workload,Paris,eu-west-3,16,36,100,18:00,47.17,mg_per_run
+single_workload,Paris,eu-west-3,16,36,100,20:00,46.02,mg_per_run
+single_workload,Stockholm,eu-north-1,27,78,99,02:00,48.91,mg_per_run
+single_workload,Stockholm,eu-north-1,27,78,99,08:00,54.69,mg_per_run
+single_workload,Stockholm,eu-north-1,27,78,99,14:00,62.78,mg_per_run
+single_workload,Stockholm,eu-north-1,27,78,99,16:00,54.69,mg_per_run
+single_workload,Stockholm,eu-north-1,27,78,99,18:00,49.48,mg_per_run
+single_workload,Stockholm,eu-north-1,27,78,99,20:00,50.64,mg_per_run
+single_workload,Montreal,ca-central-1,43,95,98,02:00,62.78,mg_per_run
+single_workload,Montreal,ca-central-1,43,95,98,08:00,62.2,mg_per_run
+single_workload,Montreal,ca-central-1,43,95,98,14:00,60.47,mg_per_run
+single_workload,Montreal,ca-central-1,43,95,98,16:00,63.36,mg_per_run
+single_workload,Montreal,ca-central-1,43,95,98,18:00,63.94,mg_per_run
+single_workload,Montreal,ca-central-1,43,95,98,20:00,65.09,mg_per_run
+single_workload,Dublin,eu-west-1,190,65,67,02:00,154.13,mg_per_run
+single_workload,Dublin,eu-west-1,190,65,67,08:00,141.41,mg_per_run
+single_workload,Dublin,eu-west-1,190,65,67,14:00,128.69,mg_per_run
+single_workload,Dublin,eu-west-1,190,65,67,16:00,133.9,mg_per_run
+single_workload,Dublin,eu-west-1,190,65,67,18:00,154.13,mg_per_run
+single_workload,Dublin,eu-west-1,190,65,67,20:00,173.79,mg_per_run
+single_workload,Frankfurt,eu-central-1,246,70,76,02:00,298.1,mg_per_run
+single_workload,Frankfurt,eu-central-1,246,70,76,08:00,158.76,mg_per_run
+single_workload,Frankfurt,eu-central-1,246,70,76,14:00,107.88,mg_per_run
+single_workload,Frankfurt,eu-central-1,246,70,76,16:00,117.13,mg_per_run
+single_workload,Frankfurt,eu-central-1,246,70,76,18:00,188.83,mg_per_run
+single_workload,Frankfurt,eu-central-1,246,70,76,20:00,208.48,mg_per_run
+single_workload,N. Virginia,us-east-1,395,11,41,02:00,287.12,mg_per_run
+single_workload,N. Virginia,us-east-1,395,11,41,08:00,263.99,mg_per_run
+single_workload,N. Virginia,us-east-1,395,11,41,14:00,254.16,mg_per_run
+single_workload,N. Virginia,us-east-1,395,11,41,16:00,261.68,mg_per_run
+single_workload,N. Virginia,us-east-1,395,11,41,18:00,268.61,mg_per_run
+single_workload,N. Virginia,us-east-1,395,11,41,20:00,263.41,mg_per_run
+single_workload,Sydney,ap-southeast-2,617,24,24,02:00,233.92,mg_per_run
+single_workload,Sydney,ap-southeast-2,617,24,24,08:00,380.2,mg_per_run
+single_workload,Sydney,ap-southeast-2,617,24,24,14:00,427.61,mg_per_run
+single_workload,Sydney,ap-southeast-2,617,24,24,16:00,435.13,mg_per_run
+single_workload,Sydney,ap-southeast-2,617,24,24,18:00,443.22,mg_per_run
+single_workload,Sydney,ap-southeast-2,617,24,24,20:00,447.27,mg_per_run
+single_workload,Mumbai,ap-south-1,649,17,20,02:00,455.94,mg_per_run
+single_workload,Mumbai,ap-south-1,649,17,20,08:00,322.96,mg_per_run
+single_workload,Mumbai,ap-south-1,649,17,20,14:00,398.7,mg_per_run
+single_workload,Mumbai,ap-south-1,649,17,20,16:00,429.35,mg_per_run
+single_workload,Mumbai,ap-south-1,649,17,20,18:00,434.55,mg_per_run
+single_workload,Mumbai,ap-south-1,649,17,20,20:00,437.44,mg_per_run
+full_infrastructure,Paris,eu-west-3,16,36,100,02:00,7.4,g_per_dossier
+full_infrastructure,Paris,eu-west-3,16,36,100,08:00,7.42,g_per_dossier
+full_infrastructure,Paris,eu-west-3,16,36,100,14:00,7.45,g_per_dossier
+full_infrastructure,Paris,eu-west-3,16,36,100,16:00,7.45,g_per_dossier
+full_infrastructure,Paris,eu-west-3,16,36,100,18:00,7.44,g_per_dossier
+full_infrastructure,Paris,eu-west-3,16,36,100,20:00,7.41,g_per_dossier
+full_infrastructure,Stockholm,eu-north-1,27,78,99,02:00,7.46,g_per_dossier
+full_infrastructure,Stockholm,eu-north-1,27,78,99,08:00,7.56,g_per_dossier
+full_infrastructure,Stockholm,eu-north-1,27,78,99,14:00,7.7,g_per_dossier
+full_infrastructure,Stockholm,eu-north-1,27,78,99,16:00,7.56,g_per_dossier
+full_infrastructure,Stockholm,eu-north-1,27,78,99,18:00,7.47,g_per_dossier
+full_infrastructure,Stockholm,eu-north-1,27,78,99,20:00,7.49,g_per_dossier
+full_infrastructure,Montreal,ca-central-1,43,95,98,02:00,7.7,g_per_dossier
+full_infrastructure,Montreal,ca-central-1,43,95,98,08:00,7.69,g_per_dossier
+full_infrastructure,Montreal,ca-central-1,43,95,98,14:00,7.66,g_per_dossier
+full_infrastructure,Montreal,ca-central-1,43,95,98,16:00,7.71,g_per_dossier
+full_infrastructure,Montreal,ca-central-1,43,95,98,18:00,7.72,g_per_dossier
+full_infrastructure,Montreal,ca-central-1,43,95,98,20:00,7.74,g_per_dossier
+full_infrastructure,Dublin,eu-west-1,190,65,67,02:00,9.29,g_per_dossier
+full_infrastructure,Dublin,eu-west-1,190,65,67,08:00,9.07,g_per_dossier
+full_infrastructure,Dublin,eu-west-1,190,65,67,14:00,8.85,g_per_dossier
+full_infrastructure,Dublin,eu-west-1,190,65,67,16:00,8.94,g_per_dossier
+full_infrastructure,Dublin,eu-west-1,190,65,67,18:00,9.29,g_per_dossier
+full_infrastructure,Dublin,eu-west-1,190,65,67,20:00,9.65,g_per_dossier
+full_infrastructure,Frankfurt,eu-central-1,246,70,76,02:00,11.8,g_per_dossier
+full_infrastructure,Frankfurt,eu-central-1,246,70,76,08:00,9.37,g_per_dossier
+full_infrastructure,Frankfurt,eu-central-1,246,70,76,14:00,8.49,g_per_dossier
+full_infrastructure,Frankfurt,eu-central-1,246,70,76,16:00,8.65,g_per_dossier
+full_infrastructure,Frankfurt,eu-central-1,246,70,76,18:00,9.9,g_per_dossier
+full_infrastructure,Frankfurt,eu-central-1,246,70,76,20:00,10.25,g_per_dossier
+full_infrastructure,N. Virginia,us-east-1,395,11,41,02:00,11.61,g_per_dossier
+full_infrastructure,N. Virginia,us-east-1,395,11,41,08:00,11.21,g_per_dossier
+full_infrastructure,N. Virginia,us-east-1,395,11,41,14:00,11.04,g_per_dossier
+full_infrastructure,N. Virginia,us-east-1,395,11,41,16:00,11.17,g_per_dossier
+full_infrastructure,N. Virginia,us-east-1,395,11,41,18:00,11.29,g_per_dossier
+full_infrastructure,N. Virginia,us-east-1,395,11,41,20:00,11.2,g_per_dossier
+full_infrastructure,Sydney,ap-southeast-2,617,24,24,02:00,10.68,g_per_dossier
+full_infrastructure,Sydney,ap-southeast-2,617,24,24,08:00,13.24,g_per_dossier
+full_infrastructure,Sydney,ap-southeast-2,617,24,24,14:00,14.06,g_per_dossier
+full_infrastructure,Sydney,ap-southeast-2,617,24,24,16:00,14.19,g_per_dossier
+full_infrastructure,Sydney,ap-southeast-2,617,24,24,18:00,14.34,g_per_dossier
+full_infrastructure,Sydney,ap-southeast-2,617,24,24,20:00,14.41,g_per_dossier
+full_infrastructure,Mumbai,ap-south-1,649,17,20,02:00,14.56,g_per_dossier
+full_infrastructure,Mumbai,ap-south-1,649,17,20,08:00,12.24,g_per_dossier
+full_infrastructure,Mumbai,ap-south-1,649,17,20,14:00,13.56,g_per_dossier
+full_infrastructure,Mumbai,ap-south-1,649,17,20,16:00,14.09,g_per_dossier
+full_infrastructure,Mumbai,ap-south-1,649,17,20,18:00,14.18,g_per_dossier
+full_infrastructure,Mumbai,ap-south-1,649,17,20,20:00,14.23,g_per_dossier

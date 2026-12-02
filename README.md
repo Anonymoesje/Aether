@@ -73,6 +73,10 @@ npm test
 
 Validates the component models against reference values.
 
+## Paper supporting material
+
+The full tables and data of the paper's case study and experiments are in [`paper/`](paper/README.md): baseline processing parameters, the SCI score composition per step, compute time per operation, and every measurement of the geographical experiment.
+
 ## Project structure
 
 ```
@@ -93,6 +97,7 @@ styles/              plain CSS, tokens first
 server/              optional Node proxy for AWS and Electricity Maps
 sam-local/           local demo backend for the SAM Local provider
 test/                model validation and integration tests
+paper/               supporting tables and data of the paper
 ```
 
 ## Citation

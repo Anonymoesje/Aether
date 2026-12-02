@@ -1,0 +1,26 @@
+operation,mean_s_per_dossier,sd_s,allocation,shown_in_paper_figure
+Other (195 operations),920.6,593.6,per-dossier,no
+searchEntities,671.5,,pooled,yes
+Non-completing dossiers,581.5,,pooled,no
+processCompositeOperations,342.3,264.7,per-dossier,no
+updateDossier,291.5,225.3,per-dossier,yes
+getDossier,275.6,330.2,per-dossier,no
+updateDossierStatus,191.5,153.7,per-dossier,no
+updateApplication,166.7,117.5,per-dossier,no
+getTransferServiceDossier,135.6,163.2,per-dossier,no
+searchDossiers,125.0,26.7,per-dossier,no
+processDocumentEvents,109.3,,pooled,yes
+highImpactCalculation,100.7,170.1,per-dossier,no
+retrieveOverviewTaskData,100.2,,pooled,no
+readDossier,99.4,92.8,per-dossier,no
+updateStipulationList,98.4,86.7,per-dossier,no
+recalculateApplication,77.0,141.5,per-dossier,no
+sendStatusMessage,72.4,45.1,per-dossier,yes
+assessApplication,71.5,72.7,per-dossier,no
+checkoutDossier,58.2,60.9,per-dossier,no
+searchForStipulationTasks,53.6,,pooled,no
+assessStipulations,46.3,37.8,per-dossier,no
+recalculateLoanPartDuration,44.8,153.1,per-dossier,yes
+getAttachmentContent,42.4,36.0,per-dossier,no
+customSearch,42.0,1.0,per-dossier,no
+sendAutomaticReminders,41.7,,pooled,yes
