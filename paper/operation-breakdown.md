@@ -1,15 +1,10 @@
 # Compute time per operation
 
-Supporting material for the paper: the data behind the figure on mean compute time attributed per completed dossier. The figure in the paper shows a selection of six operations; this file holds every operation that was analyzed, so the variability can be studied further.
+Mean compute time per completed dossier in seconds, 24-month window (July 2024 to July 2026), 32,007 completed dossiers.
 
-- Source: 24-month audit window of the lending platform logs (July 2024 to July 2026), lifecycle cohort of 32,007 completed dossiers.
-- Mean and standard deviation in seconds of compute per completed dossier.
-- **Per-dossier**: the operation carries a dossier identifier, so its time is attributed to that dossier and varies with the complexity of the case.
-- **Pooled**: the operation has no dossier identifier (for example background controllers that serve all dossiers in the same way), so its time is collected in a shared pool and spread uniformly over the completed dossiers. It has no standard deviation by construction.
-- *Non-completing dossiers* is the work of dossiers that never complete, allocated over the completed ones.
-- Where the standard deviation exceeds the mean, the distribution is right-skewed: most dossiers need little of the operation, a few need a lot.
-
-Machine-readable: [`operation-breakdown.csv`](operation-breakdown.csv).
+- per-dossier: attributed to the dossier it belongs to.
+- pooled: no dossier identifier, spread evenly over all completed dossiers, so no standard deviation.
+- Non-completing dossiers: work of dossiers that never complete, spread over the completed ones.
 
 | Operation | Mean (s) | SD (s) | Allocation | In paper figure |
 |---|---:|---:|---|---|

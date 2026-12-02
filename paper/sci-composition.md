@@ -1,6 +1,6 @@
 # SCI score composition for an average mortgage origination
 
-Supporting material for the paper: the full SCI decomposition of the case study. The paper gives the totals and main shares in the text and refers to this file for every step. All values and units as computed with the carbon attribution workbench; component names are generic. The SCI embodied column uses the framework lifecycle model.
+Embodied carbon uses the framework lifecycle model.
 
 ## Per step
 

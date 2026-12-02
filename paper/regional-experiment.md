@@ -1,16 +1,10 @@
 # Geographical optimization experiment
 
-Supporting material for the paper: every measurement of the geographical experiment. The paper shows these as one plot (mean per region with the lowest and highest time) and one table of averages; this file keeps the values per measurement time.
-
-- Measured on June 6, 2026. The active workflow ran once against each of eight AWS regions at six times of day.
-- Only the live grid carbon intensity, the renewable (RE) and carbon-free (CF) shares change between runs. Workflow, hardware coefficients, energy and embodied carbon are identical. `eu-west-1` is the baseline region.
-- Grid, RE and CF columns are the values at the time of the experiment, per region.
-
-Machine-readable: [`regional-experiment.csv`](regional-experiment.csv).
+Measured on June 6, 2026: the workflow ran once per region at six times of day. Only grid intensity and the renewable (RE) and carbon-free (CF) shares change between runs. Baseline region is `eu-west-1`.
 
 ## Single workload
 
-CO2e per run in mg, based on the 30-day per-step active profile. Rebasing on the full 24-month lifecycle compute multiplies every value by about 11.4; the ranking stays the same because the model is linear in compute time.
+CO2e per run in mg, 30-day per-step active profile. On the 24-month lifecycle compute every value is about 11.4 times higher.
 
 | Region | Grid (g/kWh) | RE (%) | CF (%) | 02:00 | 08:00 | 14:00 | 16:00 | 18:00 | 20:00 | Avg |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -27,7 +21,7 @@ CO2e per run in mg, based on the 30-day per-step active profile. Rebasing on the
 
 ## Full infrastructure
 
-CO2e per dossier in g when the whole infrastructure is relocated, so the idle operational load moves to the other grid as well. Embodied carbon is identical in every region.
+CO2e per dossier in g with the whole infrastructure relocated.
 
 | Region | Grid (g/kWh) | RE (%) | CF (%) | 02:00 | 08:00 | 14:00 | 16:00 | 18:00 | 20:00 | Avg |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

@@ -1,7 +1,5 @@
 # Baseline processing parameters
 
-Supporting material for the paper: the baseline processing parameters of the case study. The paper refers to this file instead of printing the full table. All values and units as measured; component names are generic.
-
 | Parameter | Value | Source |
 |---|---|---|
 | **30-day profiling baseline (production index, 1,954 completed dossiers)** | | |
